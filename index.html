@@ -4,1284 +4,1423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#170d20">
-<title>SafeHer | Intelligent Safety Companion</title>
+<meta name="theme-color" content="#6b36a0">
+<title>SafeHer - Personal Safety App</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
- --bg:#170d20;
- --panel:#24152f;
- --panel2:#2c1b38;
- --purple:#a879d1;
- --pink:#ed9fc8;
- --gold:#e8c59a;
- --white:#fff8ff;
- --muted:#b6a6bf;
- --border:rgba(255,255,255,.10);
+ --purple:#7040a4;
+ --dark:#44216b;
+ --light:#f5effb;
+ --pink:#f8eafa;
+ --text:#30243b;
+ --muted:#81758d;
+ --white:#fff;
+ --border:#eee5f5;
+ --green:#239b68;
 }
 
-* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+* {margin:0;padding:0;box-sizing:border-box}
 
 body {
- font-family:'DM Sans',sans-serif;
- background:var(--bg);
- color:var(--white);
- line-height:1.7;
- overflow-x:hidden;
+ font-family:Inter,Arial,sans-serif;
+ background:#f8f6fa;
+ color:var(--text);
+ min-height:100vh;
 }
 
-body:before {
- content:"";
- position:fixed;
- width:550px;height:550px;
- background:#713c8a;
- filter:blur(150px);
- opacity:.17;
- top:-180px;left:-180px;
- pointer-events:none;
- z-index:-1;
-}
-
-body:after {
- content:"";
- position:fixed;
- width:450px;height:450px;
- background:#a34879;
- filter:blur(150px);
- opacity:.12;
- bottom:-180px;right:-100px;
- pointer-events:none;
- z-index:-1;
-}
-
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
 a {text-decoration:none;color:inherit}
-button {font:inherit}
 
-.container {width:min(1150px,90%);margin:auto}
-
-header {
- position:sticky;top:0;z-index:100;
- background:rgba(23,13,32,.88);
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
+.app {
+ display:flex;
+ min-height:100vh;
 }
 
-.nav {
- min-height:78px;
+/* SIDEBAR */
+
+.sidebar {
+ width:255px;
+ background:white;
+ border-right:1px solid var(--border);
+ padding:27px 17px;
+ position:fixed;
+ height:100vh;
+ z-index:20;
  display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
+ flex-direction:column;
 }
 
 .logo {
- font-family:'Outfit',sans-serif;
- font-size:27px;
+ font-size:25px;
  font-weight:800;
- letter-spacing:-1px;
+ color:var(--dark);
+ padding:5px 12px 32px;
 }
 
-.logo span {color:var(--pink)}
+.logo span {color:#bb78d4}
 
-.logo-icon {
- display:inline-grid;
- place-items:center;
- width:35px;height:35px;
- border-radius:12px;
- background:linear-gradient(135deg,#b783d6,#d88bbd);
- color:#24132e;
- margin-right:7px;
-}
-
-.nav-links {
+.profile {
+ background:var(--light);
+ padding:16px;
+ border-radius:15px;
  display:flex;
- gap:24px;
+ gap:12px;
  align-items:center;
- font-size:13px;
- color:var(--muted);
+ margin-bottom:28px;
 }
 
-.nav-links a:hover {color:var(--pink)}
-
-.nav-btn,.btn {
- display:inline-block;
- padding:12px 23px;
- border-radius:30px;
- background:linear-gradient(120deg,#b47bd1,#e39bc2);
- color:#25132e;
- font-weight:800;
- font-size:14px;
- border:0;
- cursor:pointer;
- transition:.3s;
-}
-
-.nav-btn:hover,.btn:hover {
- transform:translateY(-3px);
- box-shadow:0 10px 30px #b47bd155;
-}
-
-.menu {
- display:none;
- color:white;
- background:none;
- border:0;
- font-size:27px;
- cursor:pointer;
-}
-
-.hero {
- min-height:680px;
+.avatar {
+ width:42px;
+ height:42px;
+ border-radius:50%;
  display:grid;
- grid-template-columns:1.1fr .9fr;
- align-items:center;
- gap:50px;
- padding:85px 0;
+ place-items:center;
+ background:#dfc6ef;
+ color:var(--dark);
+ font-weight:800;
 }
 
-.tag {
- display:inline-flex;
+.profile h4 {font-size:13px}
+.profile small {color:var(--muted);font-size:11px}
+
+.nav-label {
+ font-size:10px;
+ letter-spacing:1.5px;
+ color:#a397ae;
+ font-weight:800;
+ padding:10px 12px;
+}
+
+.nav-item {
+ display:flex;
  align-items:center;
- gap:9px;
- padding:8px 15px;
- border:1px solid #b47bd155;
+ gap:13px;
+ width:100%;
+ border:0;
+ background:transparent;
+ padding:13px;
+ border-radius:12px;
+ color:#74677f;
+ text-align:left;
+ margin-bottom:5px;
+ font-size:13px;
+ font-weight:600;
+}
+
+.nav-item:hover,.nav-item.active {
+ background:var(--light);
+ color:var(--purple);
+}
+
+.nav-icon {font-size:19px;width:23px}
+
+.sidebar-bottom {
+ margin-top:auto;
+ background:#f7f1fb;
+ border-radius:15px;
+ padding:16px;
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.7;
+}
+
+/* MAIN */
+
+.main {
+ margin-left:255px;
+ width:calc(100% - 255px);
+}
+
+.topbar {
+ height:75px;
+ background:white;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 35px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.topbar h2 {font-size:18px}
+
+.status {
+ color:var(--green);
+ background:#e9f8f0;
+ padding:8px 13px;
  border-radius:30px;
- background:#b47bd112;
- color:var(--pink);
  font-size:11px;
  font-weight:700;
- letter-spacing:2px;
 }
 
-.dot {
- width:7px;height:7px;
- border-radius:50%;
- background:#d9a4e8;
- box-shadow:0 0 12px #d9a4e8;
+.content {
+ max-width:1200px;
+ margin:auto;
+ padding:30px;
 }
 
-.hero h1 {
- font-family:'Outfit',sans-serif;
- font-size:clamp(45px,6vw,76px);
- line-height:1.08;
- letter-spacing:-3px;
- margin:25px 0;
+.page {display:none}
+.page.active {display:block;animation:fade .3s}
+
+@keyframes fade {
+ from {opacity:0;transform:translateY(8px)}
+ to {opacity:1;transform:translateY(0)}
 }
 
-.gradient {
- background:linear-gradient(100deg,#dca7e9,#f0b0ca,#e9c79b);
- -webkit-background-clip:text;
- color:transparent;
+/* COMMON */
+
+.heading {
+ margin-bottom:25px;
 }
 
-.hero p {
+.heading h1 {
+ font-size:27px;
+ margin-bottom:7px;
+}
+
+.heading p {
  color:var(--muted);
- max-width:560px;
- font-size:16px;
+ font-size:13px;
+ line-height:1.7;
 }
 
-.hero-actions {
- display:flex;
- gap:15px;
- flex-wrap:wrap;
- margin-top:30px;
+.card {
+ background:white;
+ padding:23px;
+ border-radius:17px;
+ border:1px solid var(--border);
+ box-shadow:0 5px 20px #38204d08;
 }
 
-.btn-outline {
- background:transparent;
+.card h3 {font-size:15px;margin-bottom:8px}
+.muted {color:var(--muted);font-size:12px}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+ margin-top:20px;
+}
+
+.btn {
+ border:0;
+ padding:12px 18px;
+ border-radius:10px;
+ background:var(--purple);
  color:white;
- border:1px solid #b47bd177;
-}
-
-.hero-small {
- margin-top:25px;
- color:#9988a4;
+ font-weight:700;
  font-size:12px;
+ transition:.2s;
 }
 
-.hero-visual {
- display:flex;
- justify-content:center;
- align-items:center;
- position:relative;
- min-height:490px;
+.btn:hover {background:var(--dark);transform:translateY(-2px)}
+
+.btn-light {
+ background:var(--light);
+ color:var(--purple);
 }
 
-.orbit {
- width:400px;height:400px;
- border:1px solid #c78cdd40;
- border-radius:50%;
- position:absolute;
- animation:spin 25s linear infinite;
-}
+.btn-light:hover {background:#eadcf5;color:var(--dark)}
 
-.orbit:before,.orbit:after {
- content:"";
- position:absolute;
- width:12px;height:12px;
- border-radius:50%;
- background:var(--pink);
- box-shadow:0 0 20px var(--pink);
-}
+.btn-danger {background:#d94d6a}
+.btn-danger:hover {background:#b82d4c}
 
-.orbit:before {top:50px;left:45px}
-.orbit:after {bottom:65px;right:35px}
+/* DASHBOARD */
 
-@keyframes spin {to{transform:rotate(360deg)}}
-
-.phone {
- width:245px;
- min-height:440px;
- padding:17px;
- border:7px solid #574361;
- border-radius:37px;
- background:linear-gradient(160deg,#30203c,#1b1124);
- box-shadow:0 30px 90px #0009,0 0 60px #b47bd133;
- position:relative;
- z-index:2;
-}
-
-.phone-notch {
- width:80px;height:13px;
+.welcome {
+ background:linear-gradient(120deg,#67379b,#9663bd);
+ color:white;
+ padding:29px;
  border-radius:20px;
- background:#574361;
- margin:-17px auto 20px;
-}
-
-.phone-head {
  display:flex;
  justify-content:space-between;
- font-family:'Outfit';
- font-weight:700;
+ align-items:center;
+ gap:20px;
+ overflow:hidden;
+ position:relative;
 }
 
-.phone-sub {font-size:10px;color:var(--muted);margin:6px 0 24px}
-
-.sos {
- width:150px;height:150px;
- margin:20px auto;
- border-radius:50%;
- display:grid;
- place-items:center;
- text-align:center;
- background:radial-gradient(circle,#ff9fbd,#b93e79);
- box-shadow:0 0 0 12px #e58dbd19,0 0 40px #d45b9b66;
- animation:pulse 2s infinite;
+.welcome h1 {
+ font-size:26px;
+ margin-bottom:9px;
 }
 
-.sos strong {font-size:32px;display:block}
-.sos small {font-size:9px;letter-spacing:2px}
-
-@keyframes pulse {
- 50% {box-shadow:0 0 0 22px #e58dbd0c,0 0 50px #d45b9b66}
-}
-
-.phone-grid {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.phone-item {
- background:#ffffff0c;
- border:1px solid var(--border);
- border-radius:12px;
- padding:13px 5px;
- text-align:center;
- font-size:11px;
-}
-
-.phone-item span {display:block;font-size:21px}
-
-.float {
- position:absolute;
- padding:12px 16px;
- background:#352342;
- border:1px solid var(--border);
- border-radius:13px;
- box-shadow:0 10px 30px #0005;
+.welcome p {
+ color:#f0e4f7;
  font-size:12px;
- z-index:3;
+ line-height:1.8;
+ max-width:450px;
 }
 
-.float.one {top:55px;right:0}
-.float.two {bottom:55px;left:0}
-
-section {padding:90px 0}
-
-.section-label {
- color:var(--pink);
- font-size:11px;
- font-weight:800;
- letter-spacing:3px;
- text-transform:uppercase;
+.welcome-icon {
+ font-size:75px;
+ opacity:.9;
 }
-
-.section-title {
- font-family:'Outfit';
- font-size:clamp(32px,4vw,48px);
- line-height:1.2;
- margin:12px 0;
- letter-spacing:-1.5px;
-}
-
-.section-desc {
- max-width:670px;
- color:var(--muted);
-}
-
-.center {text-align:center}
-.center .section-desc {margin:auto}
 
 .stats {
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:20px;
- margin-top:40px;
+ gap:15px;
+ margin:20px 0;
 }
 
 .stat {
+ background:white;
  border:1px solid var(--border);
- background:#ffffff08;
- padding:25px;
- border-radius:17px;
- text-align:center;
-}
-
-.stat strong {
- display:block;
- color:var(--pink);
- font-family:'Outfit';
- font-size:27px;
-}
-
-.stat span {font-size:12px;color:var(--muted)}
-
-.about-grid {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
-}
-
-.about-art {
- min-height:360px;
- border-radius:25px;
- background:radial-gradient(circle at center,#744b8a,#281832 65%);
- border:1px solid var(--border);
- display:grid;
- place-items:center;
- position:relative;
- overflow:hidden;
-}
-
-.about-shield {
- font-size:125px;
- filter:drop-shadow(0 0 30px #d99ae8);
-}
-
-.about-art:after {
- content:"SAFEHER";
- position:absolute;
- bottom:20px;
- letter-spacing:8px;
- color:#ffffff44;
- font-size:12px;
-}
-
-.about-copy p {color:var(--muted);margin-top:15px}
-
-.pills {
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin-top:25px;
-}
-
-.pill {
- background:#b47bd118;
- color:#dfb9ee;
- border:1px solid #b47bd133;
- padding:9px 14px;
- border-radius:30px;
- font-size:12px;
-}
-
-.feature-section {
- background:linear-gradient(180deg,#20142a,#1b1125);
-}
-
-.grid {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
- margin-top:42px;
-}
-
-.card {
- background:linear-gradient(145deg,#30203c,#24172e);
- border:1px solid var(--border);
- border-radius:19px;
- padding:25px;
- transition:.3s;
- position:relative;
- overflow:hidden;
-}
-
-.card:hover {
- transform:translateY(-7px);
- border-color:#c58bd9;
- box-shadow:0 18px 40px #0004;
-}
-
-.card-icon {
- width:50px;height:50px;
  border-radius:15px;
- display:grid;
- place-items:center;
- background:#b47bd120;
- font-size:24px;
- margin-bottom:17px;
+ padding:19px;
 }
 
-.card h3 {
- font-family:'Outfit';
- font-size:19px;
- margin-bottom:8px;
+.stat-icon {font-size:24px}
+.stat h3 {font-size:20px;margin-top:9px}
+.stat p {font-size:11px;color:var(--muted)}
+
+.section-title {
+ font-size:16px;
+ margin:27px 0 15px;
 }
 
-.card p {
- font-size:13px;
- color:var(--muted);
-}
-
-.status {
- display:inline-block;
- margin-top:15px;
- padding:5px 10px;
- border-radius:20px;
- background:#e4b77d18;
- color:var(--gold);
- font-size:10px;
- font-weight:700;
-}
-
-.status.planned {background:#b47bd120;color:#d7a7eb}
-
-.dashboard {
- background:#251632;
- border:1px solid var(--border);
- padding:30px;
- border-radius:24px;
- margin-top:40px;
-}
-
-.dash-top {
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:15px;
- margin-bottom:25px;
-}
-
-.dash-label {font-family:'Outfit';font-size:20px}
-
-.safe-badge {
- color:#9ee1bb;
- background:#5cbd8318;
- padding:7px 13px;
- border-radius:30px;
- font-size:11px;
-}
-
-.dash-grid {
+.quick-grid {
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:14px;
 }
 
-.dash-item {
- background:#ffffff09;
+.quick {
+ background:white;
  border:1px solid var(--border);
+ border-radius:15px;
  padding:20px;
- border-radius:14px;
-}
-
-.dash-item span {font-size:23px}
-.dash-item h4 {font-size:14px;margin:8px 0}
-.dash-item p {font-size:11px;color:var(--muted)}
-
-.offline-grid {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:20px;
- margin-top:35px;
-}
-
-.info {
- padding:27px;
- border-radius:18px;
- border:1px solid var(--border);
- background:#ffffff08;
-}
-
-.info h3 {font-family:'Outfit';margin-bottom:12px}
-.info p,.info li {font-size:13px;color:var(--muted)}
-.info ul {padding-left:20px}
-
-.tech {
- background:linear-gradient(130deg,#3c2450,#261431);
-}
-
-.tech-grid {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
- margin-top:35px;
-}
-
-.tech-card {
- padding:23px;
- border:1px solid #ffffff19;
- border-radius:16px;
- background:#ffffff0a;
-}
-
-.tech-card h3 {font-size:16px;color:var(--pink)}
-.tech-card p {font-size:12px;color:var(--muted);margin-top:6px}
-
-.roadmap {
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:12px;
- margin-top:35px;
-}
-
-.phase {
- padding:18px;
- border-top:3px solid #b47bd1;
- background:#ffffff08;
- border-radius:12px;
-}
-
-.phase strong {font-size:13px;color:var(--pink)}
-.phase p {font-size:11px;color:var(--muted);margin-top:8px}
-
-.future-box {
- padding:35px;
- border:1px solid #c28bd044;
- background:linear-gradient(120deg,#392047,#261630);
- border-radius:22px;
- margin-top:35px;
-}
-
-.future-box h3 {font-family:'Outfit';font-size:25px}
-.future-box p {color:var(--muted);font-size:14px;margin-top:10px}
-
-.cta {
  text-align:center;
- padding:65px 25px;
- border-radius:25px;
- background:linear-gradient(130deg,#603d70,#372044,#472a4c);
- border:1px solid #ffffff20;
+ transition:.2s;
 }
 
-.cta p {max-width:650px;margin:15px auto 25px;color:#e1d3e7}
+.quick:hover {
+ transform:translateY(-4px);
+ box-shadow:0 8px 25px #45236b12;
+}
 
-footer {
- padding:35px 0;
- border-top:1px solid var(--border);
+.quick span {
+ font-size:30px;
+ display:block;
+ margin-bottom:10px;
+}
+
+.quick h4 {font-size:12px}
+.quick p {font-size:10px;color:var(--muted);margin-top:5px}
+
+/* SOS */
+
+.sos-area {
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(140deg,#f8effb,#fff4f6);
+ border-radius:20px;
+ border:1px solid #efdeef;
+}
+
+.sos-circle {
+ width:175px;
+ height:175px;
+ border-radius:50%;
+ border:10px solid #f3d8e8;
+ background:linear-gradient(140deg,#ee719a,#cf376c);
+ color:white;
+ display:grid;
+ place-items:center;
+ margin:25px auto;
+ box-shadow:0 0 0 12px #f8e5ef;
+}
+
+.sos-circle span {font-size:39px;font-weight:800}
+.sos-circle small {display:block;font-size:10px;letter-spacing:2px}
+
+.sos-circle:active {transform:scale(.96)}
+
+.sos-note {
+ max-width:440px;
+ margin:auto;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+/* FORMS */
+
+.form-group {margin:15px 0}
+
+.form-group label {
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:7px;
+}
+
+.form-group input,.form-group textarea,.form-group select {
+ width:100%;
+ padding:13px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ outline:none;
+ background:#fdfbfe;
+ font-size:13px;
+}
+
+.form-group input:focus,.form-group textarea:focus {
+ border-color:var(--purple);
+}
+
+.form-group textarea {min-height:100px;resize:vertical}
+
+.contact-list {margin-top:20px}
+
+.contact-row {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:14px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.contact-row:last-child {border:0}
+
+.contact-info {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.contact-info strong {font-size:12px}
+.contact-info small {display:block;color:var(--muted);font-size:10px}
+
+.contact-actions {display:flex;gap:7px;flex-wrap:wrap}
+
+.empty {
+ padding:30px;
+ text-align:center;
  color:var(--muted);
  font-size:12px;
 }
 
-.footer-content {
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
+/* LOCATION */
+
+.location-box {
+ background:linear-gradient(120deg,#e9def5,#f7eafa);
+ border-radius:17px;
+ padding:25px;
+ text-align:center;
+}
+
+.location-box .big {font-size:45px}
+.location-box h3 {margin:12px 0}
+.location-box p {color:var(--muted);font-size:12px;line-height:1.7}
+
+/* TOOLS */
+
+.tool-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
  gap:15px;
 }
 
-.footer-logo {font-family:'Outfit';font-size:22px;color:white}
-
-.reveal {
- opacity:0;
- transform:translateY(25px);
- transition:opacity .7s,transform .7s;
+.tool {
+ background:white;
+ padding:21px;
+ border:1px solid var(--border);
+ border-radius:15px;
 }
 
-.reveal.show {opacity:1;transform:translateY(0)}
+.tool-icon {font-size:28px}
+.tool h3 {font-size:14px;margin:10px 0}
+.tool p {font-size:11px;color:var(--muted);line-height:1.7}
+
+/* SAFETY TIPS */
+
+.tip {
+ padding:17px;
+ border-radius:13px;
+ background:#f7f2fb;
+ margin-bottom:12px;
+}
+
+.tip h4 {font-size:13px;margin-bottom:6px}
+.tip p {font-size:11px;color:var(--muted);line-height:1.7}
+
+/* MODAL */
+
+.modal {
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#160d20b8;
+ z-index:200;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.modal.show {display:flex}
+
+.modal-box {
+ width:100%;
+ max-width:420px;
+ background:white;
+ padding:27px;
+ border-radius:20px;
+ color:var(--text);
+}
+
+.modal-box h3 {margin-bottom:10px}
+.modal-box p {font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:15px}
+.modal-actions {display:flex;gap:10px;flex-wrap:wrap}
+
+/* BOTTOM NAV */
+
+.bottom-nav {display:none}
+
+/* RESPONSIVE */
 
 @media(max-width:850px) {
- .nav-links {
-  display:none;
-  position:absolute;
-  top:78px;left:0;right:0;
-  background:#24152f;
-  padding:25px;
-  flex-direction:column;
+ .sidebar {display:none}
+ .main {margin:0;width:100%}
+ .topbar {padding:0 20px}
+ .content {padding:20px}
+ .bottom-nav {
+  display:flex;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:white;
+  border-top:1px solid var(--border);
+  z-index:50;
+  justify-content:space-around;
+  padding:10px 3px calc(10px + env(safe-area-inset-bottom));
  }
- .nav-links.open {display:flex}
- .menu {display:block}
- .nav-btn {display:none}
- .hero {grid-template-columns:1fr;text-align:center}
- .hero p {margin:auto}
- .hero-actions {justify-content:center}
- .hero-visual {min-height:480px}
- .about-grid {grid-template-columns:1fr}
- .grid {grid-template-columns:repeat(2,1fr)}
- .tech-grid {grid-template-columns:repeat(2,1fr)}
- .roadmap {grid-template-columns:repeat(2,1fr)}
+ .bottom-nav button {
+  border:0;
+  background:none;
+  color:#8a7c94;
+  font-size:9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+ }
+ .bottom-nav button span {font-size:20px}
+ .bottom-nav button.active {color:var(--purple)}
+ body {padding-bottom:70px}
 }
 
 @media(max-width:560px) {
- .hero h1 {font-size:47px}
- .grid,.dash-grid,.offline-grid,.tech-grid,.stats {grid-template-columns:1fr}
- .roadmap {grid-template-columns:1fr}
- .orbit {width:300px;height:300px}
- .float.one {right:-5px}
- .float.two {left:-5px}
- section {padding:65px 0}
- .dashboard {padding:18px}
+ .grid,.stats,.quick-grid,.tool-grid {grid-template-columns:1fr}
+ .welcome {padding:22px}
+ .welcome h1 {font-size:22px}
+ .welcome-icon {font-size:50px}
+ .heading h1 {font-size:23px}
+ .card {padding:18px}
+ .contact-row {align-items:flex-start}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="container nav">
-  <a class="logo" href="#home">
-   <span class="logo-icon">♡</span>Safe<span>Her.</span>
-  </a>
+<div class="app">
 
-  <nav class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#about">About</a>
-   <a href="#features">Features</a>
-   <a href="#dashboard">Dashboard</a>
-   <a href="#technology">Technology</a>
-   <a href="#roadmap">Roadmap</a>
-  </nav>
+<!-- SIDEBAR -->
 
-  <a href="#features" class="nav-btn">Explore SafeHer ↗</a>
-  <button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button>
- </div>
-</header>
+<aside class="sidebar">
 
-<main>
+ <div class="logo">♡ SafeHer</div>
 
-<!-- HERO -->
-
-<div class="container">
-<section class="hero" id="home">
-
- <div class="reveal">
-  <div class="tag"><span class="dot"></span> INTELLIGENT PERSONAL SAFETY ECOSYSTEM</div>
-
-  <h1>
-   Your Safety.<br>
-   Your <span class="gradient">Freedom.</span><br>
-   Your SafeHer.
-  </h1>
-
-  <p>
-   A smarter approach to personal safety.
-   SafeHer brings emergency assistance, trusted
-   contacts, location awareness and intelligent
-   safety tools into one connected experience.
-  </p>
-
-  <div class="hero-actions">
-   <a class="btn" href="#features">Discover Features ↗</a>
-   <a class="btn btn-outline" href="#about">Our Vision</a>
-  </div>
-
-  <div class="hero-small">
-   ✦ Designed for accessible safety · Android application project
+ <div class="profile">
+  <div class="avatar">SH</div>
+  <div>
+   <h4>Welcome User</h4>
+   <small>Personal Safety Account</small>
   </div>
  </div>
 
- <div class="hero-visual reveal">
-  <div class="orbit"></div>
+ <div class="nav-label">MAIN MENU</div>
 
-  <div class="float one">📍 Location Awareness</div>
-  <div class="float two">🛡️ Safety First</div>
+ <button class="nav-item active" data-page="home">
+  <span class="nav-icon">⌂</span> Dashboard
+ </button>
 
-  <div class="phone">
-   <div class="phone-notch"></div>
-   <div class="phone-head">
-    <span>♡ SafeHer</span>
-    <span>•••</span>
-   </div>
-   <div class="phone-sub">YOUR PERSONAL SAFETY SPACE</div>
+ <button class="nav-item" data-page="sos">
+  <span class="nav-icon">🆘</span> Emergency SOS
+ </button>
 
-   <div class="sos">
-    <div>
-     <strong>SOS</strong>
-     <small>EMERGENCY</small>
-    </div>
-   </div>
+ <button class="nav-item" data-page="contacts">
+  <span class="nav-icon">👥</span> Emergency Contacts
+ </button>
 
-   <p style="text-align:center;font-size:11px;color:#b6a6bf;margin-bottom:20px">
-    Quick access to emergency tools
+ <button class="nav-item" data-page="location">
+  <span class="nav-icon">📍</span> My Location
+ </button>
+
+ <div class="nav-label">SAFETY CENTER</div>
+
+ <button class="nav-item" data-page="resources">
+  <span class="nav-icon">🚨</span> Emergency Services
+ </button>
+
+ <button class="nav-item" data-page="report">
+  <span class="nav-icon">📋</span> Report Incident
+ </button>
+
+ <button class="nav-item" data-page="safezones">
+  <span class="nav-icon">🏠</span> Safe Zones
+ </button>
+
+ <button class="nav-item" data-page="tips">
+  <span class="nav-icon">🛡️</span> Safety Tips
+ </button>
+
+ <button class="nav-item" data-page="settings">
+  <span class="nav-icon">⚙️</span> Settings
+ </button>
+
+ <div class="sidebar-bottom">
+  <strong>♡ SafeHer</strong><br>
+  Your safety matters.<br>
+  <span>Project demonstration version.</span>
+ </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+ <div class="topbar">
+  <h2 id="pageTitle">Dashboard</h2>
+  <div class="status">● Demo Mode</div>
+ </div>
+
+ <div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="home">
+
+ <div class="welcome">
+  <div>
+   <h1>Your Safety Matters ♡</h1>
+   <p>
+    Welcome to SafeHer. Access your emergency
+    contacts, location tools and safety resources
+    from one simple dashboard.
    </p>
-
-   <div class="phone-grid">
-    <div class="phone-item"><span>👥</span>Contacts</div>
-    <div class="phone-item"><span>📍</span>Location</div>
-    <div class="phone-item"><span>🚓</span>Police</div>
-    <div class="phone-item"><span>🚑</span>Ambulance</div>
-   </div>
+   <button class="btn" style="margin-top:18px" onclick="showPage('sos')">
+    Open Emergency SOS
+   </button>
   </div>
+  <div class="welcome-icon">🛡️</div>
+ </div>
+
+ <div class="stats">
+
+  <div class="stat">
+   <div class="stat-icon">👥</div>
+   <h3 id="contactCount">0</h3>
+   <p>Saved Contacts</p>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">📍</div>
+   <h3 id="locationStatus">Ready</h3>
+   <p>Location Service</p>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">📋</div>
+   <h3 id="reportCount">0</h3>
+   <p>Saved Reports</p>
+  </div>
+
+ </div>
+
+ <h3 class="section-title">Quick Access</h3>
+
+ <div class="quick-grid">
+
+  <div class="quick" onclick="showPage('sos')">
+   <span>🆘</span>
+   <h4>Emergency SOS</h4>
+   <p>Open emergency screen</p>
+  </div>
+
+  <div class="quick" onclick="showPage('contacts')">
+   <span>👥</span>
+   <h4>My Contacts</h4>
+   <p>Trusted people</p>
+  </div>
+
+  <div class="quick" onclick="showPage('location')">
+   <span>📍</span>
+   <h4>My Location</h4>
+   <p>Location assistance</p>
+  </div>
+
+  <div class="quick" onclick="showPage('resources')">
+   <span>🚑</span>
+   <h4>Emergency Services</h4>
+   <p>Important helplines</p>
+  </div>
+
+  <div class="quick" onclick="showPage('report')">
+   <span>📋</span>
+   <h4>Report Incident</h4>
+   <p>Save an incident report</p>
+  </div>
+
+  <div class="quick" onclick="showPage('tips')">
+   <span>🛡️</span>
+   <h4>Safety Tips</h4>
+   <p>Learn safety practices</p>
+  </div>
+
  </div>
 
 </section>
-</div>
 
-<!-- ABOUT -->
+<!-- SOS -->
 
-<section id="about">
-<div class="container about-grid">
+<section class="page" id="sos">
 
- <div class="about-art reveal">
-  <div class="about-shield">🛡️</div>
+ <div class="heading">
+  <h1>Emergency SOS</h1>
+  <p>Emergency assistance interface and quick-access options.</p>
  </div>
 
- <div class="about-copy reveal">
-  <div class="section-label">01 — ABOUT THE PROJECT</div>
+ <div class="sos-area">
 
-  <h2 class="section-title">
-   More than an app.<br>
-   A <span class="gradient">safety companion.</span>
-  </h2>
-
-  <p>
-   SafeHer is a personal safety and emergency
-   assistance project designed to help users
-   access important safety tools with ease.
-  </p>
-
-  <p>
-   The project focuses on emergency response,
-   trusted contact management, location sharing,
-   safety awareness and future intelligent
-   emergency assistance.
-  </p>
-
-  <div class="pills">
-   <span class="pill">Emergency Assistance</span>
-   <span class="pill">Smart Location</span>
-   <span class="pill">Offline-Friendly</span>
-   <span class="pill">Privacy Focused</span>
+  <div style="font-size:12px;color:#795b89;font-weight:700">
+   EMERGENCY ASSISTANCE
   </div>
- </div>
 
-</div>
-</section>
+  <button class="sos-circle" onclick="confirmSOS()">
+   <span>SOS<small>ACTIVATE</small></span>
+  </button>
 
-<!-- FEATURES -->
-
-<section class="feature-section" id="features">
-<div class="container">
-
- <div class="center reveal">
-  <div class="section-label">02 — THE SAFETY ECOSYSTEM</div>
-  <h2 class="section-title">Everything begins with <span class="gradient">safety.</span></h2>
-  <p class="section-desc">
-   Explore the core and proposed features of SafeHer,
-   designed to make safety tools easier to access.
+  <p class="sos-note">
+   This is a demonstration button. It does not
+   automatically send alerts or contact anyone.
+   In an actual emergency, contact the appropriate
+   emergency service directly.
   </p>
+
  </div>
 
  <div class="grid">
 
-  <article class="card reveal">
-   <div class="card-icon">🆘</div>
-   <h3>Emergency SOS</h3>
-   <p>Quick emergency activation with location information and an emergency alert workflow.</p>
-   <span class="status">Core Feature</span>
-  </article>
+  <div class="card">
+   <h3>📞 Emergency Call</h3>
+   <p class="muted">Call India's emergency response service.</p>
+   <a class="btn" href="tel:112" style="display:inline-block;margin-top:15px">
+    Call 112
+   </a>
+  </div>
 
-  <article class="card reveal">
-   <div class="card-icon">🔐</div>
-   <h3>Authentication</h3>
-   <p>Signup and login, input validation, password strength checks and session management.</p>
-   <span class="status">Core Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">👥</div>
-   <h3>Emergency Contacts</h3>
-   <p>Add, view, update and delete trusted contacts with names, phone numbers and relationships.</p>
-   <span class="status">Core Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">📍</div>
-   <h3>Live GPS Location</h3>
-   <p>Location sharing and Google Maps location links for emergency assistance.</p>
-   <span class="status">Core Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">📋</div>
-   <h3>Incident Reports</h3>
-   <p>Report unsafe incidents, browse community reports and filter by location, date and type.</p>
-   <span class="status">Core Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">🏠</div>
-   <h3>Safe Zones</h3>
-   <p>Mark trusted locations such as home, college and office for quick visual access.</p>
-   <span class="status">Core Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">🚓</div>
-   <h3>Nearby Police Stations</h3>
-   <p>Find nearby police station information using location-based services.</p>
-   <span class="status planned">Planned Enhancement</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">🚑</div>
-   <h3>Nearby Ambulance</h3>
-   <p>Access nearby ambulance and emergency medical service information.</p>
-   <span class="status planned">Planned Enhancement</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">☎️</div>
-   <h3>Emergency Helplines</h3>
-   <p>Quick access to important emergency numbers and safety resources.</p>
-   <span class="status">Core Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">🎙️</div>
-   <h3>Voice SOS Trigger</h3>
-   <p>Proposed voice-command activation to make emergency assistance more accessible.</p>
-   <span class="status planned">Proposed Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">📳</div>
-   <h3>Shake-to-Alert</h3>
-   <p>Proposed gesture-based emergency activation for situations where screen interaction is difficult.</p>
-   <span class="status planned">Optional Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">📞</div>
-   <h3>Fake Call Generator</h3>
-   <p>A simulated incoming-call interface intended to provide a discreet exit option.</p>
-   <span class="status planned">Proposed Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">🔕</div>
-   <h3>Silent Emergency Mode</h3>
-   <p>Planned discreet emergency interface and notification options, subject to platform permissions.</p>
-   <span class="status planned">Proposed Feature</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">📡</div>
-   <h3>Offline Access</h3>
-   <p>Keep selected emergency contacts and locally saved safety information accessible without internet.</p>
-   <span class="status planned">Planned Enhancement</span>
-  </article>
-
-  <article class="card reveal">
-   <div class="card-icon">📜</div>
-   <h3>Alert History</h3>
-   <p>Maintain a record of emergency alerts and their associated information.</p>
-   <span class="status">Core Feature</span>
-  </article>
+  <div class="card">
+   <h3>👥 Trusted Contacts</h3>
+   <p class="muted">View your saved emergency contacts.</p>
+   <button class="btn btn-light" style="margin-top:15px"
+    onclick="showPage('contacts')">View Contacts</button>
+  </div>
 
  </div>
 
-</div>
 </section>
 
-<!-- DASHBOARD -->
+<!-- CONTACTS -->
 
-<section id="dashboard">
-<div class="container">
+<section class="page" id="contacts">
 
- <div class="center reveal">
-  <div class="section-label">03 — USER EXPERIENCE</div>
-  <h2 class="section-title">One place. <span class="gradient">More awareness.</span></h2>
-  <p class="section-desc">
-   An overview of the dashboard experience planned
-   for the SafeHer platform.
-  </p>
+ <div class="heading">
+  <h1>Emergency Contacts</h1>
+  <p>Manage your trusted emergency contact details.</p>
  </div>
 
- <div class="dashboard reveal">
+ <div class="card">
 
-  <div class="dash-top">
-   <div>
-    <div class="dash-label">SafeHer Dashboard</div>
-    <small style="color:#b6a6bf">Your personal safety overview</small>
-   </div>
-   <div class="safe-badge">● Dashboard Preview</div>
-  </div>
+  <h3>+ Add New Contact</h3>
 
-  <div class="dash-grid">
+  <form id="contactForm">
 
-   <div class="dash-item">
-    <span>🆘</span>
-    <h4>Emergency SOS</h4>
-    <p>Emergency action interface</p>
+   <div class="form-group">
+    <label>Contact Name</label>
+    <input id="cName" placeholder="Enter full name" required>
    </div>
 
-   <div class="dash-item">
-    <span>👥</span>
-    <h4>Trusted Contacts</h4>
-    <p>Manage emergency contacts</p>
+   <div class="form-group">
+    <label>Phone Number</label>
+    <input id="cPhone" type="tel" placeholder="Enter phone number"
+     pattern="[0-9+ ()-]{7,20}" required>
    </div>
 
-   <div class="dash-item">
-    <span>📍</span>
-    <h4>My Location</h4>
-    <p>Location access and sharing</p>
+   <div class="form-group">
+    <label>Relationship</label>
+    <select id="cRelation">
+     <option>Family</option>
+     <option>Friend</option>
+     <option>Guardian</option>
+     <option>Other</option>
+    </select>
    </div>
 
-   <div class="dash-item">
-    <span>📋</span>
-    <h4>Incident Reports</h4>
-    <p>Community safety information</p>
-   </div>
+   <button class="btn" type="submit">Save Contact</button>
 
-   <div class="dash-item">
-    <span>🏠</span>
-    <h4>Safe Zones</h4>
-    <p>Trusted places</p>
-   </div>
-
-   <div class="dash-item">
-    <span>☎️</span>
-    <h4>Help Directory</h4>
-    <p>Emergency resources</p>
-   </div>
-
-  </div>
-
-  <p style="color:#9c8ba6;font-size:11px;margin-top:20px">
-   Illustrative dashboard preview — not a live emergency control panel.
-  </p>
+  </form>
 
  </div>
-</div>
+
+ <div class="card" style="margin-top:20px">
+  <h3>My Trusted Contacts</h3>
+  <div id="contactList" class="contact-list"></div>
+ </div>
+
 </section>
 
-<!-- OFFLINE -->
+<!-- LOCATION -->
 
-<section>
-<div class="container">
+<section class="page" id="location">
 
- <div class="center reveal">
-  <div class="section-label">04 — ACCESSIBILITY</div>
-  <h2 class="section-title">Safety that considers <span class="gradient">connectivity.</span></h2>
-  <p class="section-desc">
-   SafeHer aims to make important saved information
-   accessible even when internet connectivity is unavailable.
+ <div class="heading">
+  <h1>Location Assistance</h1>
+  <p>Access your device location and location-sharing options.</p>
+ </div>
+
+ <div class="location-box">
+  <div class="big">📍</div>
+  <h3>My Current Location</h3>
+  <p id="locationText">
+   Location has not been requested yet.
   </p>
+  <button class="btn" onclick="getLocation()" style="margin-top:18px">
+   Get My Location
+  </button>
  </div>
 
- <div class="offline-grid reveal">
+ <div class="card" style="margin-top:20px">
+  <h3>Location Options</h3>
+  <p class="muted" style="margin:10px 0 18px">
+   Your browser may ask for location permission.
+  </p>
 
-  <div class="info">
-   <h3>📴 Offline-Friendly Features</h3>
-   <ul>
-    <li>Locally saved emergency contacts</li>
-    <li>Saved safety instructions</li>
-    <li>Stored trusted location information</li>
-    <li>Access to previously saved details</li>
-   </ul>
-  </div>
+  <button class="btn btn-light" onclick="shareLocation()">
+   Share Location
+  </button>
 
-  <div class="info">
-   <h3>🌐 Connectivity-Dependent Features</h3>
-   <ul>
-    <li>Live internet-based location sharing</li>
-    <li>Online maps and location searches</li>
-    <li>Internet-based notifications</li>
-    <li>Online incident updates</li>
-   </ul>
-  </div>
-
+  <button class="btn btn-light" onclick="openMap()">
+   Open Google Maps
+  </button>
  </div>
 
- <p style="text-align:center;color:#9f90a8;font-size:12px;margin-top:20px">
-  Offline functionality depends on device capabilities and implementation.
-  Calls and SMS still require mobile network coverage.
- </p>
-
-</div>
 </section>
 
 <!-- RESOURCES -->
 
-<section class="feature-section">
-<div class="container">
+<section class="page" id="resources">
 
- <div class="center reveal">
-  <div class="section-label">05 — SAFETY RESOURCES</div>
-  <h2 class="section-title">Help should be <span class="gradient">easy to find.</span></h2>
-  <p class="section-desc">
-   A planned emergency resource directory for quick reference.
-  </p>
+ <div class="heading">
+  <h1>Emergency Services</h1>
+  <p>Important emergency contact information.</p>
  </div>
+
+ <div class="tool-grid">
+
+  <div class="tool">
+   <div class="tool-icon">🚨</div>
+   <h3>Emergency Response</h3>
+   <p>Integrated emergency response service.</p>
+   <a class="btn" href="tel:112" style="display:inline-block;margin-top:15px">Call 112</a>
+  </div>
+
+  <div class="tool">
+   <div class="tool-icon">🚓</div>
+   <h3>Police</h3>
+   <p>Access police assistance.</p>
+   <a class="btn" href="tel:100" style="display:inline-block;margin-top:15px">Call 100</a>
+  </div>
+
+  <div class="tool">
+   <div class="tool-icon">🚑</div>
+   <h3>Ambulance</h3>
+   <p>Access ambulance service information.</p>
+   <a class="btn" href="tel:108" style="display:inline-block;margin-top:15px">Call 108</a>
+  </div>
+
+  <div class="tool">
+   <div class="tool-icon">💜</div>
+   <h3>Women Helpline</h3>
+   <p>Women helpline resource.</p>
+   <a class="btn" href="tel:1091" style="display:inline-block;margin-top:15px">Call 1091</a>
+  </div>
+
+ </div>
+
+ <h3 class="section-title">Find Nearby Services</h3>
 
  <div class="grid">
 
-  <div class="card reveal">
-   <div class="card-icon">🇮🇳</div>
-   <h3>112 — Emergency</h3>
-   <p>India's integrated emergency response number.</p>
-   <a class="btn" href="tel:112">Call 112</a>
-  </div>
+  <button class="btn" onclick="searchNearby('police station')">
+   🚓 Find Nearby Police Stations
+  </button>
 
-  <div class="card reveal">
-   <div class="card-icon">👮</div>
-   <h3>100 — Police</h3>
-   <p>Police contact number listed in the original project resources. Verify availability locally.</p>
-   <a class="btn" href="tel:100">Call 100</a>
-  </div>
-
-  <div class="card reveal">
-   <div class="card-icon">💜</div>
-   <h3>1091 — Women Helpline</h3>
-   <p>Women’s helpline number included in the project directory. Verify current local service availability.</p>
-   <a class="btn" href="tel:1091">Call 1091</a>
-  </div>
-
-  <div class="card reveal">
-   <div class="card-icon">🚑</div>
-   <h3>108 — Ambulance</h3>
-   <p>Ambulance service number included in the project resource list. Verify local coverage.</p>
-   <a class="btn" href="tel:108">Call 108</a>
-  </div>
+  <button class="btn" onclick="searchNearby('ambulance service')">
+   🚑 Find Nearby Ambulance Services
+  </button>
 
  </div>
 
-</div>
 </section>
 
-<!-- TECHNOLOGY -->
+<!-- REPORT -->
 
-<section class="tech" id="technology">
-<div class="container">
+<section class="page" id="report">
 
- <div class="center reveal">
-  <div class="section-label">06 — DEVELOPMENT & ARCHITECTURE</div>
-  <h2 class="section-title">Technology powering <span class="gradient">SafeHer.</span></h2>
-  <p class="section-desc">
-   The technologies documented and proposed for
-   the web platform and Android application.
-  </p>
+ <div class="heading">
+  <h1>Incident Reporting</h1>
+  <p>Save an incident record locally in this browser prototype.</p>
  </div>
 
- <div class="tech-grid">
+ <div class="card">
 
-  <div class="tech-card reveal">
-   <h3>Frontend</h3>
-   <p>React.js, HTML, CSS and Tailwind CSS</p>
-  </div>
+  <form id="reportForm">
 
-  <div class="tech-card reveal">
-   <h3>Routing</h3>
-   <p>React Router DOM</p>
-  </div>
+   <div class="form-group">
+    <label>Incident Type</label>
+    <select id="incidentType">
+     <option>Safety Concern</option>
+     <option>Harassment</option>
+     <option>Unsafe Location</option>
+     <option>Other</option>
+    </select>
+   </div>
 
-  <div class="tech-card reveal">
-   <h3>State Management</h3>
-   <p>Redux Toolkit, React Hooks</p>
-  </div>
+   <div class="form-group">
+    <label>Location / Area</label>
+    <input id="incidentLocation" placeholder="Enter area">
+   </div>
 
-  <div class="tech-card reveal">
-   <h3>Backend</h3>
-   <p>Node.js and Express.js</p>
-  </div>
+   <div class="form-group">
+    <label>Description</label>
+    <textarea id="incidentDescription"
+     placeholder="Describe the concern"></textarea>
+   </div>
 
-  <div class="tech-card reveal">
-   <h3>Database</h3>
-   <p>MongoDB and Mongoose</p>
-  </div>
+   <button class="btn" type="submit">Save Report</button>
 
-  <div class="tech-card reveal">
-   <h3>Authentication</h3>
-   <p>Session handling and authentication workflows</p>
-  </div>
-
-  <div class="tech-card reveal">
-   <h3>Real-Time Communication</h3>
-   <p>Socket.io — optional integration</p>
-  </div>
-
-  <div class="tech-card reveal">
-   <h3>Android Application</h3>
-   <p>Kotlin, Android Studio and Jetpack Compose</p>
-  </div>
-
-  <div class="tech-card reveal">
-   <h3>Mobile Data Storage</h3>
-   <p>Room Database and local storage</p>
-  </div>
-
-  <div class="tech-card reveal">
-   <h3>Location Services</h3>
-   <p>GPS, Google Maps API and location services</p>
-  </div>
-
-  <div class="tech-card reveal">
-   <h3>Voice Assistance</h3>
-   <p>Android Voice API and speech recognition</p>
-  </div>
-
-  <div class="tech-card reveal">
-   <h3>Notifications</h3>
-   <p>Firebase Cloud Messaging and SMS API — planned integrations</p>
-  </div>
+  </form>
 
  </div>
-</div>
+
+ <div class="card" style="margin-top:20px">
+  <h3>My Saved Reports</h3>
+  <div id="reportList"></div>
+ </div>
+
 </section>
 
-<!-- ROADMAP -->
+<!-- SAFE ZONES -->
 
-<section id="roadmap">
-<div class="container">
+<section class="page" id="safezones">
 
- <div class="center reveal">
-  <div class="section-label">07 — OUR JOURNEY</div>
-  <h2 class="section-title">From an idea to <span class="gradient">impact.</span></h2>
-  <p class="section-desc">
-   The development roadmap documented in the project.
-  </p>
+ <div class="heading">
+  <h1>My Safe Zones</h1>
+  <p>Save trusted places for your personal reference.</p>
  </div>
 
- <div class="roadmap reveal">
+ <div class="card">
 
-  <div class="phase">
-   <strong>01 · Ideation</strong>
-   <p>Finalize project objectives, features and workflow.</p>
-  </div>
+  <form id="zoneForm">
+   <div class="form-group">
+    <label>Place Name</label>
+    <input id="zoneName" placeholder="Example: Home, College" required>
+   </div>
 
-  <div class="phase">
-   <strong>02 · Learning</strong>
-   <p>Explore Android development, Firebase and APIs.</p>
-  </div>
+   <div class="form-group">
+    <label>Address</label>
+    <input id="zoneAddress" placeholder="Enter location">
+   </div>
 
-  <div class="phase">
-   <strong>03 · Development</strong>
-   <p>Build individual application modules.</p>
-  </div>
-
-  <div class="phase">
-   <strong>04 · Integration</strong>
-   <p>Connect frontend, backend and planned AI components.</p>
-  </div>
-
-  <div class="phase">
-   <strong>05 · Testing</strong>
-   <p>Test functionality, accessibility and user experience.</p>
-  </div>
+   <button class="btn" type="submit">Save Safe Zone</button>
+  </form>
 
  </div>
 
- <div class="future-box reveal">
-  <div class="section-label">FUTURE VISION</div>
-  <h3>Creating a more accessible safety experience.</h3>
-  <p>
-   Our long-term vision is to develop an easy-to-use
-   personal safety platform with intelligent emergency
-   assistance, reliable location tools, offline-friendly
-   access and a user-focused Android experience.
-  </p>
+ <div class="card" style="margin-top:20px">
+  <h3>Saved Places</h3>
+  <div id="zoneList"></div>
  </div>
 
-</div>
 </section>
 
-<!-- CONTACT / CLOSING -->
+<!-- TIPS -->
 
-<section>
-<div class="container">
- <div class="cta reveal">
-  <div class="section-label">THE SAFEHER INITIATIVE</div>
-  <h2 class="section-title">Because everyone deserves to feel safe.</h2>
-  <p>
-   Building technology with a purpose.
-   Making safety awareness, emergency information
-   and assistance more accessible.
-  </p>
-  <a href="#home" class="btn">Back to Top ↑</a>
+<section class="page" id="tips">
+
+ <div class="heading">
+  <h1>Personal Safety Tips</h1>
+  <p>Helpful information to improve safety awareness.</p>
  </div>
-</div>
+
+ <div class="card">
+
+  <div class="tip">
+   <h4>📱 Keep Emergency Contacts Updated</h4>
+   <p>Maintain accurate details of trusted people you can contact.</p>
+  </div>
+
+  <div class="tip">
+   <h4>📍 Understand Your Location</h4>
+   <p>Be aware of your surroundings and know where to seek assistance.</p>
+  </div>
+
+  <div class="tip">
+   <h4>🔋 Keep Your Phone Charged</h4>
+   <p>Maintain sufficient battery for communication and important services.</p>
+  </div>
+
+  <div class="tip">
+   <h4>🛡️ Use Trusted Support</h4>
+   <p>Inform someone you trust when you need assistance.</p>
+  </div>
+
+  <div class="tip">
+   <h4>🚨 Know Emergency Services</h4>
+   <p>Know the official emergency numbers available in your region.</p>
+  </div>
+
+  <div class="tip">
+   <h4>🔒 Protect Your Privacy</h4>
+   <p>Share personal information and location only with trusted people.</p>
+  </div>
+
+ </div>
+
 </section>
 
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+ <div class="heading">
+  <h1>Settings</h1>
+  <p>Manage your local application preferences.</p>
+ </div>
+
+ <div class="card">
+
+  <h3>Application Information</h3>
+  <p class="muted" style="margin-top:10px">
+   SafeHer Personal Safety Application
+  </p>
+
+  <div style="margin-top:20px">
+   <strong style="font-size:13px">Version</strong>
+   <p class="muted">Prototype 1.0</p>
+  </div>
+
+  <div style="margin-top:20px">
+   <strong style="font-size:13px">Data Storage</strong>
+   <p class="muted">Contacts, reports and safe zones are stored in this browser.</p>
+  </div>
+
+  <button class="btn btn-danger" onclick="clearData()" style="margin-top:25px">
+   Clear Local Demo Data
+  </button>
+
+ </div>
+
+</section>
+
+ </div>
 </main>
-
-<footer>
-<div class="container footer-content">
- <div>
-  <div class="footer-logo">♡ SafeHer.</div>
-  <p>Your Safety. Your Freedom. Your SafeHer.</p>
- </div>
-
- <div>
-  <p>Personal Safety & Emergency Assistance Project</p>
-  <p>© 2026 SafeHer. All Rights Reserved.</p>
- </div>
 </div>
 
-<div class="container" style="margin-top:20px">
- <p style="font-size:11px">
-  Project presentation website. Some features are proposed
-  or under development and are not active emergency services.
-  Emergency resources should be verified before use.
- </p>
+<!-- MOBILE NAV -->
+
+<nav class="bottom-nav">
+
+ <button class="active" data-page="home">
+  <span>⌂</span>Home
+ </button>
+
+ <button data-page="sos">
+  <span>🆘</span>SOS
+ </button>
+
+ <button data-page="contacts">
+  <span>👥</span>Contacts
+ </button>
+
+ <button data-page="location">
+  <span>📍</span>Location
+ </button>
+
+ <button data-page="resources">
+  <span>🚨</span>Help
+ </button>
+
+</nav>
+
+<!-- SOS MODAL -->
+
+<div class="modal" id="sosModal">
+ <div class="modal-box">
+  <h3>Emergency SOS Demonstration</h3>
+  <p>
+   This website is a prototype. It cannot automatically
+   notify your contacts or emergency services.
+   If you need emergency help, contact the official service.
+  </p>
+  <div class="modal-actions">
+   <a href="tel:112" class="btn btn-danger">Call 112</a>
+   <button class="btn btn-light" onclick="closeSOS()">Cancel</button>
+  </div>
+ </div>
 </div>
-</footer>
 
 <script>
-// Mobile navigation
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", () => {
- navLinks.classList.toggle("open");
- menuBtn.textContent =
- navLinks.classList.contains("open") ? "✕" : "☰";
-});
+/* LOCAL STORAGE */
 
-navLinks.querySelectorAll("a").forEach(link => {
- link.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  menuBtn.textContent = "☰";
+function getData(key) {
+ try {
+  return JSON.parse(localStorage.getItem(key)) || [];
+ } catch {
+  return [];
+ }
+}
+
+function saveData(key,data) {
+ localStorage.setItem(key,JSON.stringify(data));
+}
+
+/* NAVIGATION */
+
+function showPage(id) {
+
+ document.querySelectorAll(".page").forEach(p => {
+  p.classList.remove("active");
  });
+
+ document.getElementById(id).classList.add("active");
+
+ document.querySelectorAll("[data-page]").forEach(btn => {
+  btn.classList.toggle("active",btn.dataset.page === id);
+ });
+
+ const names = {
+  home:"Dashboard",
+  sos:"Emergency SOS",
+  contacts:"Emergency Contacts",
+  location:"My Location",
+  resources:"Emergency Services",
+  report:"Incident Reporting",
+  safezones:"Safe Zones",
+  tips:"Safety Tips",
+  settings:"Settings"
+ };
+
+ document.getElementById("pageTitle").textContent=names[id];
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(btn => {
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
 
-// Scroll reveal animation
-const observer = new IntersectionObserver(entries => {
- entries.forEach(entry => {
-  if(entry.isIntersecting) {
-   entry.target.classList.add("show");
-   observer.unobserve(entry.target);
+/* SOS */
+
+function confirmSOS() {
+ document.getElementById("sosModal").classList.add("show");
+}
+
+function closeSOS() {
+ document.getElementById("sosModal").classList.remove("show");
+}
+
+/* CONTACT MANAGEMENT */
+
+document.getElementById("contactForm").addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ const contacts=getData("safeher_contacts");
+
+ contacts.push({
+  id:Date.now(),
+  name:document.getElementById("cName").value.trim(),
+  phone:document.getElementById("cPhone").value.trim(),
+  relation:document.getElementById("cRelation").value
+ });
+
+ saveData("safeher_contacts",contacts);
+
+ this.reset();
+ renderContacts();
+ alert("Contact saved successfully!");
+
+});
+
+function renderContacts() {
+
+ const contacts=getData("safeher_contacts");
+
+ document.getElementById("contactCount").textContent=contacts.length;
+
+ const list=document.getElementById("contactList");
+
+ if(!contacts.length) {
+  list.innerHTML='<div class="empty">No contacts saved yet.</div>';
+  return;
+ }
+
+ list.innerHTML=contacts.map(c=>`
+  <div class="contact-row">
+   <div class="contact-info">
+    <div class="avatar">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
+    <div>
+     <strong>${escapeHTML(c.name)}</strong>
+     <small>${escapeHTML(c.phone)} · ${escapeHTML(c.relation)}</small>
+    </div>
+   </div>
+   <div class="contact-actions">
+    <a class="btn btn-light" href="tel:${encodeURIComponent(c.phone)}">Call</a>
+    <button class="btn btn-danger" onclick="deleteContact(${c.id})">Delete</button>
+   </div>
+  </div>
+ `).join("");
+}
+
+function deleteContact(id) {
+ if(!confirm("Delete this contact?"))return;
+ saveData("safeher_contacts",getData("safeher_contacts").filter(c=>c.id!==id));
+ renderContacts();
+}
+
+/* LOCATION */
+
+let currentLocation=null;
+
+function getLocation() {
+
+ const text=document.getElementById("locationText");
+
+ if(!navigator.geolocation) {
+  text.textContent="Location is not supported by this browser.";
+  return;
+ }
+
+ text.textContent="Requesting location permission...";
+
+ navigator.geolocation.getCurrentPosition(position=> {
+
+  currentLocation={
+   lat:position.coords.latitude,
+   lng:position.coords.longitude
+  };
+
+  text.textContent=
+   "Latitude: "+currentLocation.lat.toFixed(5)+
+   " | Longitude: "+currentLocation.lng.toFixed(5);
+
+  document.getElementById("locationStatus").textContent="Available";
+
+ },()=> {
+  text.textContent="Location permission denied or unavailable.";
+ },{enableHighAccuracy:true,timeout:12000});
+
+}
+
+function openMap() {
+
+ if(!currentLocation) {
+  alert("Please get your location first.");
+  return;
+ }
+
+ const url="https://www.google.com/maps?q="+
+ currentLocation.lat+","+currentLocation.lng;
+
+ window.open(url,"_blank","noopener");
+}
+
+async function shareLocation() {
+
+ if(!currentLocation) {
+  alert("Please get your location first.");
+  return;
+ }
+
+ const url="https://www.google.com/maps?q="+
+ currentLocation.lat+","+currentLocation.lng;
+
+ try {
+  if(navigator.share) {
+   await navigator.share({
+    title:"My Location",
+    text:"My current location",
+    url:url
+   });
+  } else if(navigator.clipboard) {
+   await navigator.clipboard.writeText(url);
+   alert("Location link copied.");
+  } else {
+   prompt("Copy this location link:",url);
   }
- });
-}, {threshold:0.12});
+ } catch(error) {
+  if(error.name!=="AbortError") alert("Unable to share location.");
+ }
+}
 
-document.querySelectorAll(".reveal").forEach(element => {
- observer.observe(element);
+function searchNearby(service) {
+ const url="https://www.google.com/maps/search/?api=1&query="+
+ encodeURIComponent(service);
+ window.open(url,"_blank","noopener");
+}
+
+/* INCIDENT REPORTS */
+
+document.getElementById("reportForm").addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ const reports=getData("safeher_reports");
+
+ reports.unshift({
+  id:Date.now(),
+  type:document.getElementById("incidentType").value,
+  location:document.getElementById("incidentLocation").value.trim(),
+  description:document.getElementById("incidentDescription").value.trim(),
+  date:new Date().toLocaleString()
+ });
+
+ saveData("safeher_reports",reports);
+
+ this.reset();
+ renderReports();
+ alert("Report saved locally.");
+
 });
+
+function renderReports() {
+
+ const reports=getData("safeher_reports");
+
+ document.getElementById("reportCount").textContent=reports.length;
+
+ const list=document.getElementById("reportList");
+
+ if(!reports.length) {
+  list.innerHTML='<div class="empty">No reports saved.</div>';
+  return;
+ }
+
+ list.innerHTML=reports.map(r=>`
+  <div class="tip">
+   <h4>${escapeHTML(r.type)}</h4>
+   <p>${escapeHTML(r.location)} · ${escapeHTML(r.date)}</p>
+   <p>${escapeHTML(r.description)}</p>
+  </div>
+ `).join("");
+}
+
+/* SAFE ZONES */
+
+document.getElementById("zoneForm").addEventListener("submit",function(e) {
+
+ e.preventDefault();
+
+ const zones=getData("safeher_zones");
+
+ zones.push({
+  id:Date.now(),
+  name:document.getElementById("zoneName").value.trim(),
+  address:document.getElementById("zoneAddress").value.trim()
+ });
+
+ saveData("safeher_zones",zones);
+ this.reset();
+ renderZones();
+
+});
+
+function renderZones() {
+
+ const zones=getData("safeher_zones");
+
+ const list=document.getElementById("zoneList");
+
+ if(!zones.length) {
+  list.innerHTML='<div class="empty">No safe zones added.</div>';
+  return;
+ }
+
+ list.innerHTML=zones.map(z=>`
+  <div class="contact-row">
+   <div>
+    <strong>🏠 ${escapeHTML(z.name)}</strong>
+    <small style="display:block;color:#81758d">${escapeHTML(z.address)}</small>
+   </div>
+   <button class="btn btn-danger" onclick="deleteZone(${z.id})">Delete</button>
+  </div>
+ `).join("");
+}
+
+function deleteZone(id) {
+ saveData("safeher_zones",getData("safeher_zones").filter(z=>z.id!==id));
+ renderZones();
+}
+
+/* BASIC HTML ESCAPING */
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+/* SETTINGS */
+
+function clearData() {
+
+ if(!confirm("Delete all SafeHer demo data stored in this browser?"))return;
+
+ ["safeher_contacts","safeher_reports","safeher_zones"]
+ .forEach(key=>localStorage.removeItem(key));
+
+ renderAll();
+
+ alert("Local demo data cleared.");
+
+}
+
+/* INITIALIZE */
+
+function renderAll() {
+ renderContacts();
+ renderReports();
+ renderZones();
+}
+
+renderAll();
+
 </script>
 
 </body>
